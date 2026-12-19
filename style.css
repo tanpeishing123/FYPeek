@@ -1,0 +1,52 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f2f6fa;
+  color: #111827;
+}
+
+.soft-shadow {
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+
+.rail-btn-active {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.rail-btn-inactive {
+  color: #4b5563;
+}
+
+.rail-btn-inactive:hover {
+  background-color: #f1f5f9;
+  color: #1e40af;
+}
+
+/* Custom Range-style Progress Track matching reference screenshot */
+.progress-track {
+  background-color: #d1d5db;
+  height: 14px;
+  border-radius: 9999px;
+  position: relative;
+}
+
+.progress-fill {
+  background-color: #1e40af;
+  height: 14px;
+  border-radius: 9999px;
+  position: relative;
+  transition: width 0.3s ease;
+}
+
+.progress-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 5px solid #1e40af;
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}

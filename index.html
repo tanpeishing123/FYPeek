@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FYPeek — Academic Project & Thesis Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F6F5F0;
+      color: #161615;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#F6F5F0] text-[#161615] min-h-screen">
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-6 bg-[#F6F5F0]">
+    <div class="w-full max-w-md bg-white border border-[#DDD9D0] p-8 sm:p-10">
+      <div class="border-b-2 border-[#161615] pb-5 mb-6">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78756E]">
+          Universiti Malaya / FSKTM
+        </div>
+        <h1 class="text-2xl font-normal tracking-[-0.02em] text-[#161615] mt-1">
+          FYPeek Academic Portal
+        </h1>
+        <p class="text-xs text-[#6B6963] mt-1">Final Year Project Governance &amp; Thesis Repository</p>
+      </div>
+
+      <!-- Role Selector Tabs -->
+      <div class="grid grid-cols-3 border border-[#DDD9D0] bg-[#F6F5F0] p-1 mb-6">
+        <button type="button" id="role-tab-student" onclick="selectLoginRole('student')"
+          class="py-2 text-xs font-semibold bg-[#161615] text-white transition">
+          Student
+        </button>
+        <button type="button" id="role-tab-supervisor" onclick="selectLoginRole('supervisor')"
+          class="py-2 text-xs font-medium text-[#4A4843] hover:text-[#161615] transition">
+          Supervisor
+        </button>
+        <button type="button" id="role-tab-coordinator" onclick="selectLoginRole('coordinator')"
+          class="py-2 text-xs font-medium text-[#4A4843] hover:text-[#161615] transition">
+          Coordinator
+        </button>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A4843] mb-1.5">
+            Institutional Email (UM SSO)
+          </label>
+          <input id="loginEmail" type="email" required value="24220647@siswa.um.edu.my"
+            class="w-full px-3.5 py-2.5 text-sm border border-[#DDD9D0] bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-[#161615] transition" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A4843] mb-1.5">
+            Password
+          </label>
+          <input type="password" required value="••••••••••••"
+            class="w-full px-3.5 py-2.5 text-sm border border-[#DDD9D0] bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-[#161615] transition" />
+        </div>
+        <button type="submit"
+          class="w-full mt-2 py-2.5 bg-[#8B1E24] hover:bg-[#6E161B] border border-[#6E161B] text-white text-xs font-semibold uppercase tracking-[0.08em] transition">
+          Sign In to Portal →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="appShell" class="hidden min-h-screen flex bg-[#F6F5F0]">
+
+    <!-- Left Institutional Navigation Rail -->
+    <aside class="w-16 bg-white border-r border-[#DDD9D0] flex flex-col items-center py-5 shrink-0">
+      <div class="w-9 h-9 border border-[#161615] flex items-center justify-center font-bold text-xs tracking-tighter text-[#161615] mb-8">
+        FY
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 flex flex-col items-center gap-2 w-full"></nav>
+
+      <button onclick="logout()" title="Sign Out / Switch Account"
+        class="w-10 h-10 flex items-center justify-center text-[#6B6963] hover:text-[#8B1E24] hover:bg-[#F6F5F0] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Clean Top Header -->
+      <header class="bg-white border-b border-[#DDD9D0] px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
+        <h1 id="pageTitle" class="text-xl sm:text-2xl font-normal tracking-[-0.02em] text-[#161615]">
+          Welcome back, Tan Pei Shing
+        </h1>
+
+        <div class="flex items-center gap-4 relative">
+          <!-- Notifications Trigger -->
+          <button onclick="toggleNotifications()" title="System Notices"
+            class="relative px-3 py-1.5 border border-[#DDD9D0] hover:border-[#161615] text-xs font-medium text-[#161615] flex items-center gap-2 transition">
+            <span>Notices</span>
+            <span class="w-1.5 h-1.5 bg-[#8B1E24]"></span>
+          </button>
+
+          <!-- User Identity -->
+          <div class="flex items-center gap-2.5 pl-3 border-l border-[#DDD9D0]">
+            <div id="userAvatar" class="w-8 h-8 bg-[#161615] text-white text-xs font-semibold flex items-center justify-center">
+              TP
+            </div>
+            <span id="userName" class="text-xs font-medium text-[#161615]">Pei Shing</span>
+          </div>
+
+          <!-- Notifications Dropdown -->
+          <div id="notifPanel" class="hidden absolute right-0 top-11 w-96 bg-white border border-[#161615] p-5 z-40">
+            <div class="flex items-center justify-between border-b border-[#E2DFD7] pb-2.5 mb-3">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#161615]">Academic Notices</span>
+              <button onclick="toggleNotifications()" class="text-xs text-[#78756E] hover:text-[#161615]">Close ✕</button>
+            </div>
+            <ul id="notifList" class="space-y-2.5 text-xs text-[#4A4843] leading-relaxed"></ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content Container -->
+      <main id="mainContent" class="flex-1 w-full max-w-[1380px] mx-auto px-6 lg:px-10 py-7"></main>
+
+    </div>
+  </div>
+
+  <!-- ==================== SUPERVISION REQUEST MODAL ==================== -->
+  <div id="requestModal" class="hidden fixed inset-0 bg-[#161615]/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white border border-[#161615] w-full max-w-lg p-7">
+      <div class="flex items-start justify-between border-b-2 border-[#161615] pb-4 mb-5">
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8B1E24]">Supervision Application</div>
+          <h3 class="text-lg font-medium text-[#161615] mt-0.5">Submit Research Proposal</h3>
+          <p id="reqModalSupName" class="text-xs text-[#6B6963] mt-0.5"></p>
+        </div>
+        <button onclick="closeRequestModal()" class="text-xs text-[#6B6963] hover:text-[#161615]">✕</button>
+      </div>
+
+      <form onsubmit="submitSupervisionRequest(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A4843] mb-1.5">Proposed Project Title</label>
+          <input id="reqTitle" type="text" required placeholder="e.g., Vision-Language Defect Inspection on Edge Devices"
+            class="w-full px-3.5 py-2 text-xs border border-[#DDD9D0] focus:outline-none focus:border-[#161615]" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A4843] mb-1.5">Methodology &amp; Technical Stack</label>
+          <input id="reqStack" type="text" required placeholder="e.g., Python, PyTorch, FastAPI, React"
+            class="w-full px-3.5 py-2 text-xs border border-[#DDD9D0] focus:outline-none focus:border-[#161615]" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A4843] mb-1.5">Proposal Document (PDF)</label>
+          <label class="block border border-dashed border-[#B8B3A8] bg-[#FAF9F6] hover:border-[#161615] p-3.5 text-xs text-[#4A4843] cursor-pointer transition">
+            <span id="reqFileName">Select proposal PDF file...</span>
+            <input id="reqFileInput" type="file" accept=".pdf" onchange="handleProposalFileSelect(event)" class="hidden" />
+          </label>
+        </div>
+        <div class="flex justify-end gap-3 pt-3 border-t border-[#E2DFD7]">
+          <button type="button" onclick="closeRequestModal()"
+            class="px-4 py-2 border border-[#DDD9D0] text-xs font-medium text-[#4A4843] hover:border-[#161615] hover:text-[#161615]">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2 bg-[#8B1E24] hover:bg-[#6E161B] border border-[#6E161B] text-white text-xs font-semibold uppercase tracking-[0.06em]">
+            Submit Application
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
